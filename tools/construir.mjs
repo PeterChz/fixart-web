@@ -21,13 +21,13 @@ const CONTACTO = { correo: 'fixart3dprint@gmail.com', whatsapp: '593988344178', 
 
 // ---- Descarga de Bolsillo (actualizar en cada versión nueva) ----
 const APK = {
-  version: '1.3.0',
-  fecha: '2 de diciembre de 2026',
+  version: '1.4.0',
+  fecha: '4 de diciembre de 2026',
   peso: '55,1 MB',
   android: 'Android 7.0 o superior',
-  sha256: 'DEFBCBA93A68D2C23470584E191BAB05970C07664C2D4728BE51CAE5ACB59EE5',
-  enlace: 'https://drive.google.com/uc?export=download&id=1jSqH7z0ScOzmazB4uYFX277aMeHfzIp3',
-  enlaceDrive: 'https://drive.google.com/file/d/1jSqH7z0ScOzmazB4uYFX277aMeHfzIp3/view',
+  sha256: 'E4694C9F2B806E8E115A95995B6C1B3478B48DC59744389EADAC98FB44688A9C',
+  enlace: 'https://drive.google.com/uc?export=download&id=1DhPVOW6J0as-TDXLWgFt7eDB3WPIDv4Q',
+  enlaceDrive: 'https://drive.google.com/file/d/1DhPVOW6J0as-TDXLWgFt7eDB3WPIDv4Q/view',
 };
 
 // ---- Íconos (trazos estilo Lucide, licencia ISC) ----
