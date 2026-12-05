@@ -21,13 +21,13 @@ const CONTACTO = { correo: 'fixart3dprint@gmail.com', whatsapp: '593988344178', 
 
 // ---- Descarga de Bolsillo (actualizar en cada versión nueva) ----
 const APK = {
-  version: '1.4.0',
+  version: '1.5.0',
   fecha: '4 de diciembre de 2026',
-  peso: '55,1 MB',
+  peso: '55,2 MB',
   android: 'Android 7.0 o superior',
-  sha256: 'E4694C9F2B806E8E115A95995B6C1B3478B48DC59744389EADAC98FB44688A9C',
-  enlace: 'https://drive.google.com/uc?export=download&id=1DhPVOW6J0as-TDXLWgFt7eDB3WPIDv4Q',
-  enlaceDrive: 'https://drive.google.com/file/d/1DhPVOW6J0as-TDXLWgFt7eDB3WPIDv4Q/view',
+  sha256: '6E3FF238C6F9413E2B7D531CA932ADB428835371D9CF13B2107F482F6F04CA87',
+  enlace: 'https://drive.google.com/uc?export=download&id=1zD4dySSXioKykP-K0LPKWvIex8xzWV26',
+  enlaceDrive: 'https://drive.google.com/file/d/1zD4dySSXioKykP-K0LPKWvIex8xzWV26/view',
 };
 
 // ---- Íconos (trazos estilo Lucide, licencia ISC) ----
@@ -103,10 +103,10 @@ function plantilla(p, contenido) {
 <meta property="og:locale" content="es_EC">
 <link rel="icon" href="${r}${p.favicon ?? 'assets/marca/favicon.svg'}">
 <link rel="apple-touch-icon" href="${r}assets/marca/favicon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${r}assets/css/estilos.css">
+<link rel="preload" href="${r}assets/fuentes/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${r}assets/fuentes/poppins-800.woff2" as="font" type="font/woff2" crossorigin>
+${p.precargar ? `<link rel="preload" href="${r}${p.precargar}" as="image" fetchpriority="high">
+` : ''}<link rel="stylesheet" href="${r}assets/css/estilos.css">
 <script>document.documentElement.classList.add('js');if(sessionStorage.getItem('fixart-cargado'))document.documentElement.classList.add('sin-cargador');</script>
 </head>
 <body class="${p.clase ?? ''}">

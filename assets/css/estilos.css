@@ -3,6 +3,14 @@
    Colores y letras del Manual de marca 2026: azul #14213D, naranja #FCA311,
    títulos Poppins (Segoe UI Black), textos Barlow (Bahnschrift).
    ========================================================================= */
+
+/* ---------- Fuentes (alojadas en el sitio: sin esperar a Google) ---------- */
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fuentes/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fuentes/barlow-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fuentes/barlow-700.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fuentes/poppins-700.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 800; font-display: swap; src: url("../fuentes/poppins-800.woff2") format("woff2"); }
+
 :root {
   --azul: #14213d;
   --azul-2: #1c2d52;
@@ -133,7 +141,7 @@ html.sin-cargador .cargador { display: none; }
 
 /* ---------- Fondos: manchas de color difuminadas ---------- */
 .manchas { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-.manchas i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; animation: flotar 18s ease-in-out infinite; }
+.manchas i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; animation: flotar 18s ease-in-out infinite; will-change: transform; }
 .manchas i:nth-child(1) { width: 480px; height: 480px; background: #fca311; top: -120px; right: -80px; opacity: .35; }
 .manchas i:nth-child(2) { width: 520px; height: 520px; background: #3b5bdb; bottom: -220px; left: -160px; animation-delay: -6s; opacity: .45; }
 .manchas i:nth-child(3) { width: 320px; height: 320px; background: #8b6cff; top: 30%; left: 45%; animation-delay: -11s; opacity: .30; }

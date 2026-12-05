@@ -5,6 +5,7 @@
 
   // ---------- Pantalla de carga ----------
   // Solo se ve la primera vez por visita (sessionStorage); al navegar entre páginas no se repite.
+  // Se quita en cuanto la página está lista para leerse (no espera a todas las imágenes).
   const cargador = document.querySelector('.cargador');
   if (cargador) {
     if (sessionStorage.getItem('fixart-cargado') || sinAnimar) {
@@ -12,16 +13,17 @@
     } else {
       const inicio = performance.now();
       const ocultar = () => {
-        const espera = Math.max(0, 700 - (performance.now() - inicio));
+        const espera = Math.max(0, 450 - (performance.now() - inicio));
         setTimeout(() => {
           cargador.classList.add('oculto');
           sessionStorage.setItem('fixart-cargado', '1');
           setTimeout(() => cargador.remove(), 600);
         }, espera);
       };
-      if (document.readyState === 'complete') ocultar();
-      else addEventListener('load', ocultar, { once: true });
-      setTimeout(ocultar, 4000); // por si alguna imagen tarda demasiado
+      let hecho = false;
+      const unaVez = () => { if (!hecho) { hecho = true; ocultar(); } };
+      // Espera a las fuentes (para que el texto no "salte"), pero nunca más de 1,5 s.
+      Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 1500))]).then(unaVez);
     }
   }
 
