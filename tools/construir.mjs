@@ -143,7 +143,7 @@ ${tipos.map((t) => `    <button type="button" data-tipo="${marca(t)}" aria-press
 ` : ''}  <div class="cat-rejilla">
 ${p.map((it, i) => `    <article class="pieza" data-tipo="${marca(it.tipo)}" data-buscar="${esc(sinTildes([it.nombre, it.texto, it.tipo, c.nombre, ...it.tamanos].join(' ')))}" data-revelar style="--retraso:${(i % 4) * .06}s">
       <button type="button" class="pieza-foto" data-grande="${imgCat(it)}" aria-label="Ampliar: ${esc(it.nombre)}">
-        <div class="marco"><img src="${imgCat(it, '-480')}" alt="${esc(it.nombre)}: ejemplo de impresión 3D" width="480" height="480" loading="lazy" decoding="async"></div>
+        <div class="marco"><img src="${imgCat(it, '-480')}" alt="${esc(it.nombre)} impreso en 3D por Fix Art" width="480" height="480" loading="lazy" decoding="async"></div>
         <span class="pieza-zoom">{{i:ampliar}}</span>
       </button>
       <div class="pieza-info">
