@@ -80,63 +80,78 @@ const ICONOS = {
   flecha: svg('<path d="M5 12h14M13 6l6 6-6 6"/>'),
   ampliar: svg('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'),
   casa: svg('<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
+  regla: svg('<path d="M3 15 15 3l6 6L9 21Z"/><path d="m7 11 2 2M10 8l2 2M13 5l2 2M5 13l1 1M8 10l1 1M11 7l1 1"/>'),
 };
 
 // ---- Catálogo (src/catalogo.json) ----
 const CATALOGO = JSON.parse(readFileSync(join(RAIZ, 'src', 'catalogo.json'), 'utf8'));
+const conFoto = (it) => existsSync(join(RAIZ, 'assets', 'img', 'catalogo', it.cat, `${it.id}.webp`));
 for (const it of CATALOGO.items) {
-  if (!CATALOGO.categorias.some((c) => c.id === it.cat)) throw new Error(`Categoría desconocida "${it.cat}" en ${it.id}`);
-  if (!existsSync(join(RAIZ, 'assets', 'img', 'catalogo', it.cat, `${it.id}.webp`)))
-    throw new Error(`Falta la imagen de "${it.id}". Ejecuta: python tools/preparar-catalogo.py`);
+  const c = CATALOGO.categorias.find((x) => x.id === it.cat);
+  if (!c) throw new Error(`Categoría desconocida "${it.cat}" en ${it.id}`);
+  if (!c.tipos.includes(it.tipo)) throw new Error(`Tipo "${it.tipo}" no está en los tipos de ${c.id} (${it.id})`);
 }
+const PENDIENTES = CATALOGO.items.filter((it) => !conFoto(it));
+if (PENDIENTES.length) console.warn(`Aviso: ${PENDIENTES.length} productos sin foto todavía (no se muestran): ${PENDIENTES.map((x) => x.id).join(', ')}.\n  Pon la foto en tools/fotos-ia/<id>.jpg y ejecuta: python tools/preparar-catalogo.py`);
+const ITEMS = CATALOGO.items.filter(conFoto);
 const sinTildes = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const enlaceWa = (texto) => `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(texto)}`;
 const imgCat = (it, tam = '') => `{{r}}assets/img/catalogo/${it.cat}/${it.id}${tam}.webp`;
-const piezasDe = (c) => CATALOGO.items.filter((it) => it.cat === c.id);
+const piezasDe = (c) => ITEMS.filter((it) => it.cat === c.id);
+const tiposDe = (c) => c.tipos.filter((t) => piezasDe(c).some((it) => it.tipo === t));
+const marca = (t) => sinTildes(t).replace(/[^a-z0-9]+/g, '-');
 
 const PARTES_CATALOGO = {
-  total: () => String(CATALOGO.items.length),
-  categorias: () => String(CATALOGO.categorias.length),
-  // Mosaico de categorías (portada, servicios y catálogo)
+  total: () => String(ITEMS.length),
+  categorias: () => String(CATALOGO.categorias.filter((c) => piezasDe(c).length).length),
+  maximo: () => esc(CATALOGO.maximo),
+  // Mosaico de categorías (inicio y catálogo)
   mosaico: () => `<div class="cat-mosaico">
-${CATALOGO.categorias.map((c, i) => {
+${CATALOGO.categorias.filter((c) => piezasDe(c).length).map((c, i) => {
     const p = piezasDe(c);
     const portada = p.find((x) => x.id === c.portada) ?? p[0];
-    return `  <a class="cat-tile" href="{{r}}trabajos.html#${c.id}" data-revelar style="--retraso:${(i % 3) * .07}s">
+    return `  <a class="cat-tile" href="{{r}}trabajos.html#${c.id}" data-revelar style="--retraso:${(i % 4) * .06}s">
     <div class="marco"><img src="${imgCat(portada, '-480')}" alt="" width="480" height="480" loading="lazy" decoding="async"></div>
-    <div class="cat-tile-texto"><span class="cat-tile-icono">{{i:${c.icono}}}</span><span><strong>${esc(c.nombre)}</strong><small>${p.length} trabajos</small></span><span class="cat-tile-flecha">{{i:flecha}}</span></div>
+    <div class="cat-tile-texto"><span class="cat-tile-icono">{{i:${c.icono}}}</span><span><strong>${esc(c.nombre)}</strong><small>${tiposDe(c).join(' · ')}</small></span><span class="cat-tile-flecha">{{i:flecha}}</span></div>
   </a>`;
   }).join('\n')}
 </div>`,
   // Barra de filtros + buscador
   filtros: () => `<div class="cat-barra" data-revelar>
   <div class="cat-filtros" role="group" aria-label="Categorías del catálogo">
-    <button type="button" data-cat="todo" aria-pressed="true">{{i:cuadricula}}<span>Todo</span><small>${CATALOGO.items.length}</small></button>
-${CATALOGO.categorias.map((c) => `    <button type="button" data-cat="${c.id}" aria-pressed="false">{{i:${c.icono}}}<span>${esc(c.corto)}</span><small>${piezasDe(c).length}</small></button>`).join('\n')}
+    <button type="button" data-cat="todo" aria-pressed="true">{{i:cuadricula}}<span>Todo</span><small>${ITEMS.length}</small></button>
+${CATALOGO.categorias.filter((c) => piezasDe(c).length).map((c) => `    <button type="button" data-cat="${c.id}" aria-pressed="false">{{i:${c.icono}}}<span>${esc(c.corto)}</span><small>${piezasDe(c).length}</small></button>`).join('\n')}
   </div>
-  <label class="cat-buscar">{{i:buscar}}<span class="solo-lector">Buscar en el catálogo</span><input type="search" placeholder="Buscar: llavero, perro, logo…" autocomplete="off" enterkeyhint="search"></label>
+  <label class="cat-buscar">{{i:buscar}}<span class="solo-lector">Buscar en el catálogo</span><input type="search" placeholder="Buscar: llavero, camioneta, logo…" autocomplete="off" enterkeyhint="search"></label>
 </div>
 <p class="cat-estado" aria-live="polite"></p>`,
-  // Todas las secciones con sus piezas
-  secciones: () => CATALOGO.categorias.map((c) => {
+  // Todas las secciones, con sus tipos, tamaños y piezas
+  secciones: () => CATALOGO.categorias.filter((c) => piezasDe(c).length).map((c) => {
     const p = piezasDe(c);
+    const tipos = tiposDe(c);
     return `<section class="cat-seccion" id="seccion-${c.id}" data-cat="${c.id}" aria-labelledby="titulo-${c.id}">
   <header class="cat-cabecera" data-revelar>
     <span class="cat-icono">{{i:${c.icono}}}</span>
-    <div><h2 id="titulo-${c.id}">${esc(c.nombre)} <span class="cat-cuenta">${p.length}</span></h2><p>${esc(c.descripcion)}</p></div>
-    <a class="boton boton-borde boton-chico" href="${enlaceWa(`Hola Fix Art, quiero cotizar ${c.pedido}`)}" target="_blank" rel="noopener">{{i:whatsapp}} Cotizar</a>
+    <div><h2 id="titulo-${c.id}">${esc(c.nombre)} <span class="cat-cuenta">${p.length}</span></h2><p>${esc(c.descripcion)}</p>
+      <p class="cat-medidas">{{i:regla}} ${esc(c.tamanos)}</p></div>
+    <a class="boton boton-borde boton-chico" href="${enlaceWa(`Hola Fix Art, quiero cotizar ${c.pedido}.`)}" target="_blank" rel="noopener">{{i:whatsapp}} Cotizar</a>
   </header>
-  <div class="cat-rejilla">
-${p.map((it, i) => `    <article class="pieza" data-buscar="${esc(sinTildes([it.nombre, it.texto, c.nombre, ...(it.etiquetas ?? [])].join(' ')))}" data-revelar style="--retraso:${(i % 4) * .06}s">
+${tipos.length > 1 ? `  <div class="cat-tipos" role="group" aria-label="Tipos de ${esc(c.nombre.toLowerCase())}" data-revelar>
+    <button type="button" data-tipo="" aria-pressed="true">Todos</button>
+${tipos.map((t) => `    <button type="button" data-tipo="${marca(t)}" aria-pressed="false">${esc(t)} <small>${p.filter((x) => x.tipo === t).length}</small></button>`).join('\n')}
+  </div>
+` : ''}  <div class="cat-rejilla">
+${p.map((it, i) => `    <article class="pieza" data-tipo="${marca(it.tipo)}" data-buscar="${esc(sinTildes([it.nombre, it.texto, it.tipo, c.nombre, ...it.tamanos].join(' ')))}" data-revelar style="--retraso:${(i % 4) * .06}s">
       <button type="button" class="pieza-foto" data-grande="${imgCat(it)}" aria-label="Ampliar: ${esc(it.nombre)}">
-        <div class="marco"><img src="${imgCat(it, '-480')}" alt="${esc(it.nombre)} impreso en 3D por Fix Art" width="480" height="480" loading="lazy" decoding="async"></div>
+        <div class="marco"><img src="${imgCat(it, '-480')}" alt="${esc(it.nombre)}: ejemplo de impresión 3D" width="480" height="480" loading="lazy" decoding="async"></div>
         <span class="pieza-zoom">{{i:ampliar}}</span>
       </button>
       <div class="pieza-info">
+        <span class="pieza-tipo">${esc(it.tipo)}</span>
         <h3>${esc(it.nombre)}</h3>
         <p>${esc(it.texto)}</p>
-        ${it.etiquetas?.length ? `<div class="pieza-etiquetas">${it.etiquetas.map((e) => `<span>${esc(e)}</span>`).join('')}</div>` : ''}
-        <a class="pieza-pedir" href="${enlaceWa(`Hola Fix Art, me interesa algo como «${it.nombre}» de su catálogo.`)}" target="_blank" rel="noopener">{{i:whatsapp}} Lo quiero</a>
+        <div class="pieza-tamanos" aria-label="Tamaños disponibles">{{i:regla}}${it.tamanos.map((s) => `<span>${esc(s)}</span>`).join('')}</div>
+        <a class="pieza-pedir" href="${enlaceWa(`Hola Fix Art, me interesa «${it.nombre}» (${c.nombre.toLowerCase()}). ¿Qué tamaños y precios tienen?`)}" target="_blank" rel="noopener">{{i:whatsapp}} Cotizar</a>
       </div>
     </article>`).join('\n')}
   </div>

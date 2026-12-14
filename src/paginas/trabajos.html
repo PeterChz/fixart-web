@@ -1,15 +1,15 @@
-<!--{"ruta":"trabajos.html","titulo":"Catálogo de impresión 3D · Fix Art","descripcion":"Catálogo de impresión 3D de Fix Art en Tulcán: figuras de personas y mascotas, vehículos, cajas de colección, llaveros, nombres, logos para negocios, regalos y piezas a medida.","menu":"trabajos","clase":"pagina-catalogo","imagen":"assets/img/catalogo/personas/pareja-novios.webp"}-->
+<!--{"ruta":"trabajos.html","titulo":"Catálogo de impresión 3D · Fix Art","descripcion":"Catálogo de impresión 3D de Fix Art en Tulcán: figuras personalizadas, mascotas, vehículos a escala, llaveros y placas, nombres, productos para negocios, regalos y repuestos, con sus tamaños.","menu":"trabajos","clase":"pagina-catalogo","imagen":"assets/img/catalogo/figuras/figura-pareja.webp"}-->
 <section class="encabezado-pagina cat-portada puntos">
   <div class="manchas"><i></i><i></i><i></i></div>
   <div class="contenedor">
     <div>
       <p class="migas" data-revelar><a href="{{r}}index.html">Inicio</a> › Catálogo</p>
       <h1 data-revelar style="--retraso:.06s">Catálogo de <span class="naranja">impresión 3D</span>.</h1>
-      <p class="lead" data-revelar style="--retraso:.12s">Figuras, llaveros, logos, regalos y piezas a medida que ya diseñamos e imprimimos en Tulcán. Todo se hace a pedido: elige una idea y la adaptamos a ti.</p>
+      <p class="lead" data-revelar style="--retraso:.12s">Elige qué quieres imprimir, el tipo y el tamaño. Todo se diseña a pedido en Tulcán con tus nombres, colores y fotos, y te mostramos el diseño antes de imprimir.</p>
       <div class="cat-datos" data-revelar style="--retraso:.18s">
-        <div><strong data-contar="{{catalogo:total}}">{{catalogo:total}}</strong><span>trabajos</span></div>
+        <div><strong data-contar="{{catalogo:total}}">{{catalogo:total}}</strong><span>productos</span></div>
         <div><strong data-contar="{{catalogo:categorias}}">{{catalogo:categorias}}</strong><span>categorías</span></div>
-        <div><strong>100%</strong><span>personalizado</span></div>
+        <div><strong data-contar="25">25</strong><span>cm por pieza</span></div>
       </div>
       <div class="acciones" data-revelar style="--retraso:.24s">
         <a class="boton boton-naranja" href="#explorar">{{i:cuadricula}} Explorar el catálogo</a>
@@ -17,10 +17,10 @@
       </div>
     </div>
     <div class="cat-collage" aria-hidden="true" data-revelar style="--retraso:.15s">
-      <img class="c1" src="{{catalogo:foto:pareja-novios}}" alt="" width="480" height="480">
-      <img class="c2" src="{{catalogo:foto:pinscher}}" alt="" width="480" height="480">
-      <img class="c3" src="{{catalogo:foto:camioneta-carpa}}" alt="" width="480" height="480">
-      <img class="c4" src="{{catalogo:foto:llavero-liz}}" alt="" width="480" height="480">
+      <img class="c1" src="{{catalogo:foto:figura-pareja}}" alt="" width="480" height="480">
+      <img class="c2" src="{{catalogo:foto:llavero-nombre}}" alt="" width="480" height="480">
+      <img class="c3" src="{{catalogo:foto:vehiculo-doble-cabina}}" alt="" width="480" height="480">
+      <img class="c4" src="{{catalogo:foto:mascota-busto}}" alt="" width="480" height="480">
       <span class="c-chispa"></span>
     </div>
   </div>
@@ -31,9 +31,26 @@
     <div class="encabezado-seccion" data-revelar>
       <span class="etiqueta">Por categoría</span>
       <h2>¿Qué quieres <span class="naranja">imprimir</span>?</h2>
-      <p>Toca una categoría para ver solo esos trabajos.</p>
+      <p>Toca una categoría y luego elige el tipo que buscas.</p>
     </div>
     {{catalogo:mosaico}}
+  </div>
+</section>
+
+<section class="seccion cat-guia-seccion">
+  <div class="contenedor">
+    <div class="encabezado-seccion centrado" data-revelar>
+      <span class="etiqueta">Guía de tamaños</span>
+      <h2>¿De qué tamaño <span class="naranja">lo quieres</span>?</h2>
+      <p>{{catalogo:maximo}}</p>
+    </div>
+    <div class="cat-guia" data-revelar>
+      <div class="guia-item"><div class="guia-barra" style="--h:16%"><span>4–6 cm</span></div><strong>Llaveros y placas</strong><small>Caben en la mano</small></div>
+      <div class="guia-item"><div class="guia-barra" style="--h:34%"><span>8–12 cm</span></div><strong>Mascotas y figuras chicas</strong><small>Para el escritorio</small></div>
+      <div class="guia-item"><div class="guia-barra" style="--h:52%"><span>10–20 cm</span></div><strong>Figuras y vehículos</strong><small>El tamaño más pedido</small></div>
+      <div class="guia-item"><div class="guia-barra" style="--h:72%"><span>hasta 25 cm</span></div><strong>Una sola pieza</strong><small>Máximo de la impresora</small></div>
+      <div class="guia-item"><div class="guia-barra grande" style="--h:100%"><span>30–60 cm</span></div><strong>Letreros y letras</strong><small>Por partes, ensamblado</small></div>
+    </div>
   </div>
 </section>
 
@@ -49,7 +66,7 @@
       <p>Pero seguro podemos hacerlo. Cuéntanos tu idea y te mostramos un diseño sin compromiso.</p>
       <a class="boton boton-naranja" href="https://wa.me/{{c:whatsapp}}?text=Hola%20Fix%20Art%2C%20quiero%20cotizar%20una%20impresi%C3%B3n%203D" target="_blank" rel="noopener">{{i:whatsapp}} Pedir mi idea</a>
     </div>
-    <p class="texto-2 cat-nota">Las imágenes muestran diseños y modelos hechos a pedido para nuestros clientes. Si apareces tú, tu mascota o tu vehículo y prefieres que retiremos la imagen, escríbenos a <a href="mailto:{{c:correo}}">{{c:correo}}</a> y la quitamos.</p>
+    <p class="texto-2 cat-nota">Las fotos son ejemplos ilustrativos de cada tipo de producto: el tuyo se diseña desde cero con tus fotos, nombres y colores. Por respeto a la privacidad de nuestros clientes no publicamos sus figuras ni vehículos.</p>
   </div>
 </section>
 
@@ -62,7 +79,8 @@
       <span class="visor-cuenta"></span>
       <h3></h3>
       <p></p>
-      <a class="boton boton-naranja visor-pedir" href="#" target="_blank" rel="noopener">{{i:whatsapp}} Lo quiero</a>
+      <div class="pieza-tamanos visor-tamanos" aria-label="Tamaños disponibles"></div>
+      <a class="boton boton-naranja visor-pedir" href="#" target="_blank" rel="noopener">{{i:whatsapp}} Cotizar</a>
     </figcaption>
   </figure>
   <button type="button" class="nav sig" aria-label="Siguiente">›</button>

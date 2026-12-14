@@ -159,7 +159,8 @@
         const enCategoria = categoria === 'todo' || s.dataset.cat === categoria;
         let n = 0;
         s.querySelectorAll('.pieza').forEach((p) => {
-          const ok = enCategoria && palabras.every((w) => p.dataset.buscar.includes(w));
+          const tipo = s.dataset.tipoActivo || '';
+          const ok = enCategoria && (!tipo || p.dataset.tipo === tipo) && palabras.every((w) => p.dataset.buscar.includes(w));
           p.classList.toggle('oculta', !ok);
           if (ok) n++;
         });
@@ -170,7 +171,7 @@
       vacio.querySelector('span').textContent = texto;
       estado.textContent = palabras.length
         ? `${total} resultado${total === 1 ? '' : 's'} para «${texto}»`
-        : categoria === 'todo' ? '' : `${total} trabajos en esta categoría`;
+        : categoria === 'todo' ? '' : `${total} producto${total === 1 ? "" : "s"} en esta categoría`;
     };
 
     const subirAlCatalogo = () => {
@@ -191,6 +192,12 @@
     };
 
     botones.forEach((b) => b.addEventListener('click', () => elegir(b.dataset.cat)));
+    // Tipos dentro de cada categoría (Automóvil, Camioneta, Moto…)
+    secciones.forEach((s) => s.querySelectorAll('.cat-tipos button').forEach((b, _, todos) => b.addEventListener('click', () => {
+      s.dataset.tipoActivo = b.dataset.tipo;
+      todos.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      animarCambio(aplicar);
+    })));
     let espera;
     buscador.addEventListener('input', () => {
       clearTimeout(espera);
@@ -237,6 +244,7 @@
       const texto = visor.querySelector('figcaption p');
       const cuenta = visor.querySelector('.visor-cuenta');
       const pedir = visor.querySelector('.visor-pedir');
+      const tamanos = visor.querySelector('.visor-tamanos');
       let lista = [];
       let actual = 0;
       let ultimoFoco = null;
@@ -247,8 +255,9 @@
         titulo.textContent = p.querySelector('h3').textContent;
         texto.textContent = p.querySelector('.pieza-info p').textContent;
         pedir.href = p.querySelector('.pieza-pedir').href;
+        tamanos.innerHTML = p.querySelector('.pieza-tamanos').innerHTML;
         const cat = p.closest('.cat-seccion').querySelector('h2').firstChild.textContent.trim();
-        cuenta.textContent = `${cat} · ${actual + 1} de ${lista.length}`;
+        cuenta.textContent = `${cat} · ${p.querySelector('.pieza-tipo').textContent} · ${actual + 1} de ${lista.length}`;
         [1, -1].forEach((d) => { new Image().src = grande(lista[(actual + d + lista.length) % lista.length]); });
       };
       const mostrar = (i, dir = 0) => {
