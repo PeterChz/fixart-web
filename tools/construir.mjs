@@ -8,6 +8,9 @@
 //     {{r}}            → prefijo para llegar a la raíz del sitio (funciona en subcarpetas)
 //     {{i:nombre}}     → ícono SVG (ver ICONOS)
 //     {{apk:campo}}    → datos de la descarga de Bolsillo (ver APK)
+//     {{catalogo:…}}   → partes del catálogo generadas desde src/catalogo.json (ver CATÁLOGO)
+// - Datos opcionales de la cabecera: "raiz": "absoluta" (rutas desde la raíz del sitio, para la 404), "noindex", "clase",
+//   "precargar", "imagen", "favicon".
 // - Las páginas legales de Bolsillo se generan desde ../bolsillo/lib/legal/textos_legales.dart,
 //   así la app y la web dicen SIEMPRE lo mismo.
 // - El resultado se escribe en la raíz del repositorio (lo que publica GitHub Pages).
@@ -61,13 +64,101 @@ const ICONOS = {
   tiktok:
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.3v13.3a2.8 2.8 0 1 1-2-2.7V9.2a6.1 6.1 0 1 0 5.3 6V8.6a7.4 7.4 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.7Z"/></svg>',
   menu: svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+  persona: svg('<circle cx="12" cy="7" r="4"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/>'),
+  huella: svg('<circle cx="6" cy="10" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 11c-2.5 0-6 4.5-6 7a2.5 2.5 0 0 0 3.5 2.3c1.6-.7 3.4-.7 5 0A2.5 2.5 0 0 0 18 18c0-2.5-3.5-7-6-7Z"/>'),
+  auto: svg('<path d="M5 17H3v-5l2-5h10l4 5h2v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>'),
+  caja: svg('<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/><path d="m7.5 5.2 9 4.6"/>'),
+  llavero: svg('<circle cx="8" cy="15" r="5"/><path d="m11.5 11.5 8-8M16 7l3 3M18 5l2 2"/>'),
+  letra: svg('<path d="M4 20 10 4h1l6 16"/><path d="M6.5 14h8"/><path d="M18 9v11M18 9h3"/>'),
+  tienda: svg('<path d="M3 9 4.5 4h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/>'),
+  regalo: svg('<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8C10 4 6.5 4 6.5 6.2S10 8 12 8Zm0 0c2-4 5.5-4 5.5-1.8S14 8 12 8Z"/>'),
+  engranaje: svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>'),
+  camara: svg('<path d="M3 7h12l3 3v3l-3 3H3z"/><circle cx="9" cy="11.5" r="2.5"/><path d="M18 11.5h3M7 16v5M4 21h6"/>'),
+  codigo: svg('<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>'),
+  buscar: svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'),
+  cuadricula: svg('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+  flecha: svg('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  ampliar: svg('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'),
+  casa: svg('<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
+};
+
+// ---- Catálogo (src/catalogo.json) ----
+const CATALOGO = JSON.parse(readFileSync(join(RAIZ, 'src', 'catalogo.json'), 'utf8'));
+for (const it of CATALOGO.items) {
+  if (!CATALOGO.categorias.some((c) => c.id === it.cat)) throw new Error(`Categoría desconocida "${it.cat}" en ${it.id}`);
+  if (!existsSync(join(RAIZ, 'assets', 'img', 'catalogo', it.cat, `${it.id}.webp`)))
+    throw new Error(`Falta la imagen de "${it.id}". Ejecuta: python tools/preparar-catalogo.py`);
+}
+const sinTildes = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const enlaceWa = (texto) => `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(texto)}`;
+const imgCat = (it, tam = '') => `{{r}}assets/img/catalogo/${it.cat}/${it.id}${tam}.webp`;
+const piezasDe = (c) => CATALOGO.items.filter((it) => it.cat === c.id);
+
+const PARTES_CATALOGO = {
+  total: () => String(CATALOGO.items.length),
+  categorias: () => String(CATALOGO.categorias.length),
+  // Mosaico de categorías (portada, servicios y catálogo)
+  mosaico: () => `<div class="cat-mosaico">
+${CATALOGO.categorias.map((c, i) => {
+    const p = piezasDe(c);
+    const portada = p.find((x) => x.id === c.portada) ?? p[0];
+    return `  <a class="cat-tile" href="{{r}}trabajos.html#${c.id}" data-revelar style="--retraso:${(i % 3) * .07}s">
+    <div class="marco"><img src="${imgCat(portada, '-480')}" alt="" width="480" height="480" loading="lazy" decoding="async"></div>
+    <div class="cat-tile-texto"><span class="cat-tile-icono">{{i:${c.icono}}}</span><span><strong>${esc(c.nombre)}</strong><small>${p.length} trabajos</small></span><span class="cat-tile-flecha">{{i:flecha}}</span></div>
+  </a>`;
+  }).join('\n')}
+</div>`,
+  // Barra de filtros + buscador
+  filtros: () => `<div class="cat-barra" data-revelar>
+  <div class="cat-filtros" role="group" aria-label="Categorías del catálogo">
+    <button type="button" data-cat="todo" aria-pressed="true">{{i:cuadricula}}<span>Todo</span><small>${CATALOGO.items.length}</small></button>
+${CATALOGO.categorias.map((c) => `    <button type="button" data-cat="${c.id}" aria-pressed="false">{{i:${c.icono}}}<span>${esc(c.corto)}</span><small>${piezasDe(c).length}</small></button>`).join('\n')}
+  </div>
+  <label class="cat-buscar">{{i:buscar}}<span class="solo-lector">Buscar en el catálogo</span><input type="search" placeholder="Buscar: llavero, perro, logo…" autocomplete="off" enterkeyhint="search"></label>
+</div>
+<p class="cat-estado" aria-live="polite"></p>`,
+  // Todas las secciones con sus piezas
+  secciones: () => CATALOGO.categorias.map((c) => {
+    const p = piezasDe(c);
+    return `<section class="cat-seccion" id="seccion-${c.id}" data-cat="${c.id}" aria-labelledby="titulo-${c.id}">
+  <header class="cat-cabecera" data-revelar>
+    <span class="cat-icono">{{i:${c.icono}}}</span>
+    <div><h2 id="titulo-${c.id}">${esc(c.nombre)} <span class="cat-cuenta">${p.length}</span></h2><p>${esc(c.descripcion)}</p></div>
+    <a class="boton boton-borde boton-chico" href="${enlaceWa(`Hola Fix Art, quiero cotizar ${c.pedido}`)}" target="_blank" rel="noopener">{{i:whatsapp}} Cotizar</a>
+  </header>
+  <div class="cat-rejilla">
+${p.map((it, i) => `    <article class="pieza" data-buscar="${esc(sinTildes([it.nombre, it.texto, c.nombre, ...(it.etiquetas ?? [])].join(' ')))}" data-revelar style="--retraso:${(i % 4) * .06}s">
+      <button type="button" class="pieza-foto" data-grande="${imgCat(it)}" aria-label="Ampliar: ${esc(it.nombre)}">
+        <div class="marco"><img src="${imgCat(it, '-480')}" alt="${esc(it.nombre)} impreso en 3D por Fix Art" width="480" height="480" loading="lazy" decoding="async"></div>
+        <span class="pieza-zoom">{{i:ampliar}}</span>
+      </button>
+      <div class="pieza-info">
+        <h3>${esc(it.nombre)}</h3>
+        <p>${esc(it.texto)}</p>
+        ${it.etiquetas?.length ? `<div class="pieza-etiquetas">${it.etiquetas.map((e) => `<span>${esc(e)}</span>`).join('')}</div>` : ''}
+        <a class="pieza-pedir" href="${enlaceWa(`Hola Fix Art, me interesa algo como «${it.nombre}» de su catálogo.`)}" target="_blank" rel="noopener">{{i:whatsapp}} Lo quiero</a>
+      </div>
+    </article>`).join('\n')}
+  </div>
+</section>`;
+  }).join('\n\n'),
+  // Algunas piezas sueltas por id: {{catalogo:foto:id}} (imágenes simples para collages)
+};
+const parteCatalogo = (nombre, args) => {
+  if (nombre === 'foto') {
+    const it = CATALOGO.items.find((x) => x.id === args);
+    if (!it) throw new Error(`Pieza desconocida en {{catalogo:foto:${args}}}`);
+    return imgCat(it, '-480');
+  }
+  if (!PARTES_CATALOGO[nombre]) throw new Error(`Parte de catálogo desconocida: ${nombre}`);
+  return PARTES_CATALOGO[nombre]();
 };
 
 // ---- Menú principal ----
 const MENU = [
   ['inicio', 'index.html', 'Inicio'],
   ['servicios', 'servicios.html', 'Servicios'],
-  ['trabajos', 'trabajos.html', 'Trabajos'],
+  ['trabajos', 'trabajos.html', 'Catálogo'],
   ['apps', 'apps.html', 'Apps'],
   ['consejos', 'consejos.html', 'Consejos'],
   ['nosotros', 'nosotros.html', 'Nosotros'],
@@ -77,10 +168,11 @@ const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 function plantilla(p, contenido) {
   const nivel = p.ruta.split('/').length - 1;
-  const r = '../'.repeat(nivel);
+  const r = p.raiz === 'absoluta' ? new URL(SITIO).pathname : p.raiz ?? '../'.repeat(nivel);
   const enlace = (id, href, texto) =>
     `<a href="${r}${href}"${p.menu === id ? ' aria-current="page"' : ''}>${texto}</a>`;
   const cuerpo = contenido
+    .replace(/\{\{catalogo:(\w+)(?::([\w-]+))?\}\}/g, (_, n, a) => parteCatalogo(n, a))
     .replaceAll('{{r}}', r)
     .replace(/\{\{i:(\w+)\}\}/g, (_, n) => ICONOS[n] ?? (() => { throw new Error(`Ícono desconocido: ${n} (${p.ruta})`); })())
     .replace(/\{\{apk:(\w+)\}\}/g, (_, c) => APK[c] ?? (() => { throw new Error(`Dato APK desconocido: ${c}`); })())
@@ -94,7 +186,7 @@ function plantilla(p, contenido) {
 <title>${esc(p.titulo)}</title>
 <meta name="description" content="${esc(p.descripcion)}">
 <meta name="theme-color" content="#14213d">
-<link rel="canonical" href="${url}">
+${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(p.titulo)}">
 <meta property="og:description" content="${esc(p.descripcion)}">
@@ -131,11 +223,11 @@ ${cuerpo.trim()}
   <div class="contenedor">
     <div>
       <img src="${r}assets/marca/logo-horizontal-oscuro.svg" alt="Fix Art" width="190" height="42">
-      <p>Tecnología hecha a la medida en Tulcán, Carchi, Ecuador. Impresión 3D, páginas web, aplicaciones, posicionamiento de marca y soporte técnico.</p>
+      <p>Tecnología hecha a la medida en Tulcán, Carchi, Ecuador. Impresión 3D, páginas web, desarrollo de software, cámaras de seguridad, soporte técnico y posicionamiento de marca.</p>
     </div>
     <div>
       <h4>Fix Art</h4>
-      <ul><li><a href="${r}servicios.html">Servicios</a></li><li><a href="${r}trabajos.html">Trabajos</a></li><li><a href="${r}consejos.html">Consejos</a></li><li><a href="${r}nosotros.html">Nosotros</a></li><li><a href="${r}contacto.html">Contacto</a></li></ul>
+      <ul><li><a href="${r}servicios.html">Servicios</a></li><li><a href="${r}trabajos.html">Catálogo 3D</a></li><li><a href="${r}consejos.html">Consejos</a></li><li><a href="${r}nosotros.html">Nosotros</a></li><li><a href="${r}contacto.html">Contacto</a></li></ul>
     </div>
     <div>
       <h4>Apps</h4>

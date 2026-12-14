@@ -1,55 +1,81 @@
-<!--{"ruta":"trabajos.html","titulo":"Trabajos · Fix Art","descripcion":"Galería de figuras 3D personalizadas de mascotas, vehículos y esculturas hechas por Fix Art en Tulcán.","menu":"trabajos"}-->
-<section class="encabezado-pagina puntos">
+<!--{"ruta":"trabajos.html","titulo":"Catálogo de impresión 3D · Fix Art","descripcion":"Catálogo de impresión 3D de Fix Art en Tulcán: figuras de personas y mascotas, vehículos, cajas de colección, llaveros, nombres, logos para negocios, regalos y piezas a medida.","menu":"trabajos","clase":"pagina-catalogo","imagen":"assets/img/catalogo/personas/pareja-novios.webp"}-->
+<section class="encabezado-pagina cat-portada puntos">
   <div class="manchas"><i></i><i></i><i></i></div>
   <div class="contenedor">
-    <p class="migas" data-revelar><a href="{{r}}index.html">Inicio</a> › Trabajos</p>
-    <h1 data-revelar style="--retraso:.06s">Ideas que ya <span class="naranja">hicimos realidad</span>.</h1>
-    <p class="lead" data-revelar style="--retraso:.12s">Diseños de figuras 3D personalizadas. Cada pieza se diseña y se imprime a pedido. Toca una imagen para verla en grande.</p>
+    <div>
+      <p class="migas" data-revelar><a href="{{r}}index.html">Inicio</a> › Catálogo</p>
+      <h1 data-revelar style="--retraso:.06s">Catálogo de <span class="naranja">impresión 3D</span>.</h1>
+      <p class="lead" data-revelar style="--retraso:.12s">Figuras, llaveros, logos, regalos y piezas a medida que ya diseñamos e imprimimos en Tulcán. Todo se hace a pedido: elige una idea y la adaptamos a ti.</p>
+      <div class="cat-datos" data-revelar style="--retraso:.18s">
+        <div><strong data-contar="{{catalogo:total}}">{{catalogo:total}}</strong><span>trabajos</span></div>
+        <div><strong data-contar="{{catalogo:categorias}}">{{catalogo:categorias}}</strong><span>categorías</span></div>
+        <div><strong>100%</strong><span>personalizado</span></div>
+      </div>
+      <div class="acciones" data-revelar style="--retraso:.24s">
+        <a class="boton boton-naranja" href="#explorar">{{i:cuadricula}} Explorar el catálogo</a>
+        <a class="boton boton-vidrio" href="https://wa.me/{{c:whatsapp}}?text=Hola%20Fix%20Art%2C%20quiero%20cotizar%20una%20impresi%C3%B3n%203D" target="_blank" rel="noopener">{{i:whatsapp}} Cotizar mi idea</a>
+      </div>
+    </div>
+    <div class="cat-collage" aria-hidden="true" data-revelar style="--retraso:.15s">
+      <img class="c1" src="{{catalogo:foto:pareja-novios}}" alt="" width="480" height="480">
+      <img class="c2" src="{{catalogo:foto:pinscher}}" alt="" width="480" height="480">
+      <img class="c3" src="{{catalogo:foto:camioneta-carpa}}" alt="" width="480" height="480">
+      <img class="c4" src="{{catalogo:foto:llavero-liz}}" alt="" width="480" height="480">
+      <span class="c-chispa"></span>
+    </div>
   </div>
 </section>
 
-<section class="seccion">
+<section class="seccion seccion-blanca" style="padding-bottom:40px">
   <div class="contenedor">
-    <div class="filtros" role="group" aria-label="Filtrar trabajos" data-revelar>
-      <button data-cat="todo" aria-pressed="true">Todo</button>
-      <button data-cat="Mascotas" aria-pressed="false">Mascotas</button>
-      <button data-cat="Vehículos" aria-pressed="false">Vehículos</button>
-      <button data-cat="Esculturas" aria-pressed="false">Esculturas</button>
+    <div class="encabezado-seccion" data-revelar>
+      <span class="etiqueta">Por categoría</span>
+      <h2>¿Qué quieres <span class="naranja">imprimir</span>?</h2>
+      <p>Toca una categoría para ver solo esos trabajos.</p>
     </div>
-    <div class="galeria">
-      <figure data-cat="Mascotas" data-revelar><button aria-label="Ampliar: perro sobre base"><div class="marco"><img src="{{r}}assets/img/trabajos/perro-en-base.webp" alt="Figura 3D de un perro sobre base" loading="lazy"></div></button><figcaption>Perro sobre base</figcaption></figure>
-      <figure data-cat="Esculturas" data-revelar style="--retraso:.05s"><button aria-label="Ampliar: toro"><div class="marco"><img src="{{r}}assets/img/trabajos/toro-en-base.webp" alt="Escultura 3D de un toro sobre base de madera" loading="lazy"></div></button><figcaption>Escultura de toro</figcaption></figure>
-      <figure data-cat="Vehículos" data-revelar style="--retraso:.1s"><button aria-label="Ampliar: auto azul"><div class="marco"><img src="{{r}}assets/img/trabajos/auto-azul.webp" alt="Diseño 3D de un auto azul" loading="lazy"></div></button><figcaption>Auto deportivo azul</figcaption></figure>
-      <figure data-cat="Mascotas" data-revelar style="--retraso:.15s"><button aria-label="Ampliar: gato calicó"><div class="marco"><img src="{{r}}assets/img/trabajos/gato-calico.webp" alt="Figura de un gato calicó" loading="lazy"></div></button><figcaption>Gato calicó</figcaption></figure>
-      <figure data-cat="Mascotas" data-revelar><button aria-label="Ampliar: beagle"><div class="marco"><img src="{{r}}assets/img/trabajos/beagle.webp" alt="Figura de un perro beagle" loading="lazy"></div></button><figcaption>Beagle</figcaption></figure>
-      <figure data-cat="Vehículos" data-revelar style="--retraso:.05s"><button aria-label="Ampliar: moto"><div class="marco"><img src="{{r}}assets/img/trabajos/moto.webp" alt="Diseño 3D de una moto" loading="lazy"></div></button><figcaption>Moto</figcaption></figure>
-      <figure data-cat="Mascotas" data-revelar style="--retraso:.1s"><button aria-label="Ampliar: bulldog francés"><div class="marco"><img src="{{r}}assets/img/trabajos/bulldog-frances.webp" alt="Figura de un bulldog francés" loading="lazy"></div></button><figcaption>Bulldog francés</figcaption></figure>
-      <figure data-cat="Vehículos" data-revelar style="--retraso:.15s"><button aria-label="Ampliar: auto rojo"><div class="marco"><img src="{{r}}assets/img/trabajos/auto-rojo.webp" alt="Diseño 3D de un auto rojo" loading="lazy"></div></button><figcaption>Auto rojo</figcaption></figure>
-      <figure data-cat="Mascotas" data-revelar><button aria-label="Ampliar: perrito blanco"><div class="marco"><img src="{{r}}assets/img/trabajos/perrito-blanco.webp" alt="Figura de un perrito blanco" loading="lazy"></div></button><figcaption>Perrito blanco</figcaption></figure>
-      <figure data-cat="Vehículos" data-revelar style="--retraso:.05s"><button aria-label="Ampliar: auto plateado"><div class="marco"><img src="{{r}}assets/img/trabajos/auto-plateado.webp" alt="Diseño 3D de un auto plateado" loading="lazy"></div></button><figcaption>Auto plateado</figcaption></figure>
-      <figure data-cat="Mascotas" data-revelar style="--retraso:.1s"><button aria-label="Ampliar: gato gris"><div class="marco"><img src="{{r}}assets/img/trabajos/gato-gris.webp" alt="Figura de un gato gris" loading="lazy"></div></button><figcaption>Gato gris</figcaption></figure>
-      <figure data-cat="Vehículos" data-revelar style="--retraso:.15s"><button aria-label="Ampliar: auto blanco"><div class="marco"><img src="{{r}}assets/img/trabajos/auto-blanco.webp" alt="Diseño 3D de un auto blanco" loading="lazy"></div></button><figcaption>Auto blanco</figcaption></figure>
-      <figure data-cat="Mascotas" data-revelar><button aria-label="Ampliar: perrito con lazo"><div class="marco"><img src="{{r}}assets/img/trabajos/perrito-lazo.webp" alt="Figura de un perrito con lazo" loading="lazy"></div></button><figcaption>Perrito con lazo</figcaption></figure>
-      <figure data-cat="Mascotas" data-revelar style="--retraso:.05s"><button aria-label="Ampliar: pinscher"><div class="marco"><img src="{{r}}assets/img/trabajos/pinscher.webp" alt="Figura de un perro pinscher" loading="lazy"></div></button><figcaption>Pinscher</figcaption></figure>
+    {{catalogo:mosaico}}
+  </div>
+</section>
+
+<section class="seccion cat-principal" id="explorar">
+  <div class="contenedor">
+    {{catalogo:filtros}}
+    <div class="cat-secciones">
+{{catalogo:secciones}}
     </div>
-    <p class="texto-2" style="margin-top:28px;font-size:15px">Las imágenes muestran diseños hechos a pedido. Si apareces tú, tu mascota o tu vehículo y prefieres que retiremos la imagen, escríbenos a <a href="mailto:{{c:correo}}">{{c:correo}}</a> y la quitamos.</p>
+    <div class="cat-vacio" hidden>
+      <img src="{{r}}assets/marca/robot-color.svg" alt="" width="110" height="110">
+      <h3>No encontramos «<span></span>» en el catálogo</h3>
+      <p>Pero seguro podemos hacerlo. Cuéntanos tu idea y te mostramos un diseño sin compromiso.</p>
+      <a class="boton boton-naranja" href="https://wa.me/{{c:whatsapp}}?text=Hola%20Fix%20Art%2C%20quiero%20cotizar%20una%20impresi%C3%B3n%203D" target="_blank" rel="noopener">{{i:whatsapp}} Pedir mi idea</a>
+    </div>
+    <p class="texto-2 cat-nota">Las imágenes muestran diseños y modelos hechos a pedido para nuestros clientes. Si apareces tú, tu mascota o tu vehículo y prefieres que retiremos la imagen, escríbenos a <a href="mailto:{{c:correo}}">{{c:correo}}</a> y la quitamos.</p>
   </div>
 </section>
 
 <div class="visor" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
-  <button class="cerrar" aria-label="Cerrar">×</button>
-  <button class="nav ant" aria-label="Anterior">‹</button>
-  <img src="" alt="">
-  <button class="nav sig" aria-label="Siguiente">›</button>
+  <button type="button" class="cerrar" aria-label="Cerrar">×</button>
+  <button type="button" class="nav ant" aria-label="Anterior">‹</button>
+  <figure class="visor-figura">
+    <div class="visor-imagen"><img src="data:," alt=""></div>
+    <figcaption>
+      <span class="visor-cuenta"></span>
+      <h3></h3>
+      <p></p>
+      <a class="boton boton-naranja visor-pedir" href="#" target="_blank" rel="noopener">{{i:whatsapp}} Lo quiero</a>
+    </figcaption>
+  </figure>
+  <button type="button" class="nav sig" aria-label="Siguiente">›</button>
 </div>
 
 <section class="seccion" style="padding-top:0">
   <div class="contenedor">
     <div class="cta puntos" data-revelar>
       <div class="manchas"><i></i><i></i></div>
-      <h2>¿Quieres la tuya? <span class="naranja">Envíanos tus fotos.</span></h2>
-      <p>Te mostramos el diseño antes de imprimir, sin compromiso.</p>
-      <div class="acciones"><a class="boton boton-naranja" href="https://wa.me/{{c:whatsapp}}?text=Hola%20Fix%20Art%2C%20quiero%20una%20figura%203D" target="_blank" rel="noopener">{{i:whatsapp}} Pedir mi figura</a></div>
+      <span class="etiqueta">Hecho a tu medida</span>
+      <h2>¿No está lo que buscas? <span class="naranja">Lo diseñamos.</span></h2>
+      <p>Envíanos fotos, un dibujo o solo la idea. Te mostramos el diseño antes de imprimir, sin compromiso.</p>
+      <div class="acciones"><a class="boton boton-naranja" href="https://wa.me/{{c:whatsapp}}?text=Hola%20Fix%20Art%2C%20quiero%20una%20impresi%C3%B3n%203D" target="_blank" rel="noopener">{{i:whatsapp}} Enviar mi idea</a></div>
     </div>
   </div>
 </section>
